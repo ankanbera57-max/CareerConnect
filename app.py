@@ -1,9 +1,11 @@
+
+import os
 from flask import Flask, render_template, request, redirect, url_for, flash
 import sqlite3
 from pathlib import Path
 
 app = Flask(__name__)
-app.secret_key = "change-this-secret-key"
+app.secret_key = os.environ.get("SECRET_KEY", "careerconnect-local-dev-key")
 DB_PATH = Path(__file__).with_name("careerconnect.db")
 
 def get_db():
@@ -74,6 +76,7 @@ def post_job():
         return redirect(url_for("jobs"))
     return render_template("post_job.html")
 
+init_db()
+
 if __name__ == "__main__":
-    init_db()
-    app.run(debug=True)
+    app.run(debug=False)
