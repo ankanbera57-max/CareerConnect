@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Find Jobs | CareerConnect{% endblock %}
+{% block content %}
+<section class="page-intro"><p class="eyebrow">OPPORTUNITIES AWAIT</p><h1>Find your next job</h1><p>Search the latest opportunities listed on CareerConnect.</p></section>
+<form class="search-form listing-search" method="get">
+  <input name="q" value="{{ q }}" placeholder="Job title or company" aria-label="Job title or company">
+  <input name="location" value="{{ location }}" placeholder="City or remote" aria-label="Location">
+  <button type="submit">Search</button>
+</form>
+<section class="job-list">
+{% for job in jobs %}
+  <article class="job-row">
+    <div class="company-mark">{{ job.company[:1]|upper }}</div>
+    <div class="job-info"><span class="job-type">{{ job.job_type }}</span><h3>{{ job.title }}</h3><p>{{ job.company }} · {{ job.location }}</p><p class="description">{{ job.description }}</p></div>
+  </article>
+{% else %}<div class="empty-state"><h3>No matching jobs found</h3><p>Try a different title or location.</p></div>{% endfor %}
+</section>
+{% endblock %}
